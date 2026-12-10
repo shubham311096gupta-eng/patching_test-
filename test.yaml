@@ -8,7 +8,10 @@
     snow_token: "{{ lookup('env', 'snow_token') }}"
 
   tasks:
-
+    - name: Convert target_hosts to CI list
+      ansible.builtin.set_fact:
+        cis_list: "{{ target_hosts | map(attribute='hostname') | list }}"
+    
     - name: Update Change Task with CI details
       ansible.builtin.uri:
         url: "https://soprasteriademo6.service-now.com/api/stei2/ansible_ci_synchronization_api/receive-ci-payload"
@@ -25,7 +28,7 @@
         body:
           change_number: "{{ change_number }}"
           change_task: "{{ change_task }}"
-          cis: "{{ target_hosts }}"
+          cis: "{{ cis_list }}"
 
       register: snow_update_result
 
