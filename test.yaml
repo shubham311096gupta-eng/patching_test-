@@ -32,4 +32,4 @@
 
     - name: Display update result
       ansible.builtin.debug:
-        msg: "Successfully submitted CI details for {{ change_task }}."
+        var: snow_update_result
