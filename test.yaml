@@ -15,7 +15,7 @@
         method: PATCH
 
         headers:
-          Authorization: "Bearer {{ snow_token }}"
+          Authorization: "Bearer ohOciDJB193b6WKyYz45x6KoOuvNnT7S30SqaP8e48SwaCe0UX4xN5ctSSiL0BDk-YptaYnTUuRTbHI32DLj_w"
           Accept: "application/json"
           Content-Type: "application/json"
 
