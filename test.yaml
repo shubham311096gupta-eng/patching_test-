@@ -28,7 +28,6 @@
           cis: "{{ target_hosts }}"
 
       register: snow_update_result
-      no_log: true
 
     - name: Display update result
       ansible.builtin.debug:
