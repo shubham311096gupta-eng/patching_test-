@@ -29,6 +29,9 @@
           change_number: "{{ change_number }}"
           change_task: "{{ change_task }}"
           cis: "{{ cis_list }}"
+        status_code:
+          - 200
+          - 202  
 
       register: snow_update_result
 
