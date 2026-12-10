@@ -1,14 +1,11 @@
+
 ---
 - name: Update ServiceNow Change Task with CI details
   hosts: localhost
   gather_facts: false
 
   vars:
-    snow_instance: "{{ lookup('env', 'snow_inst') }}"
-    snow_username: "{{ lookup('env', 'snow_user') }}"
-    snow_password: "{{ lookup('env', 'snow_pwd') }}"
-
-    
+    snow_token: "{{ lookup('env', 'snow_token') }}"
 
   tasks:
 
@@ -16,24 +13,19 @@
       ansible.builtin.uri:
         url: "https://soprasteriademo6.service-now.com/api/stei2/ansible_ci_synchronization_api/receive-ci-payload"
         method: PATCH
-        user: "{{ snow_username }}"
-        password: "{{ snow_password }}"
-        force_basic_auth: true
-        validate_certs: no
 
         headers:
-          Accept: application/json
-          Content-Type: application/json
+          Authorization: "Bearer {{ snow_token }}"
+          Accept: "application/json"
+          Content-Type: "application/json"
 
+        validate_certs: true
         body_format: json
+
         body:
           change_number: "{{ change_number }}"
           change_task: "{{ change_task }}"
-          cis: "{{ target_hosts}}"
-
-        status_code:
-          - 200
-          - 204
+          cis: "{{ target_hosts }}"
 
       register: snow_update_result
       no_log: true
@@ -41,4 +33,3 @@
     - name: Display update result
       ansible.builtin.debug:
         msg: "Successfully submitted CI details for {{ change_task }}."
-
